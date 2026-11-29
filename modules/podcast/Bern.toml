@@ -1,0 +1,35 @@
+# The Podcasts page: NetEase's podcasts, each opening as a list of its
+# episodes.
+
+[module]
+id = "podcast"
+name = { "zh-Hans" = "播客", "en" = "Podcasts" }
+depends = ["enji"]
+optional = true
+
+[module.protocol]
+package = "podcast-protocol"
+source = "protocol/src/lib.rs"
+
+[module.engine]
+package = "podcast-core"
+type = "podcast_core::PodcastEngine"
+path = "core"
+
+[module.ui]
+package = "podcast-ui"
+sources = "ui/src"
+
+[languages]
+supported = ["zh-Hans", "en"]
+default = "zh-Hans"
+
+# Listed while NetEase is on; in the sidebar, not among a phone's tabs.
+[[pages]]
+slot = "main"
+id = "podcast"
+label = { "zh-Hans" = "播客", "en" = "Podcasts" }
+icon = "headphones"
+component = "podcast_page"
+when = "available"
+tab = false

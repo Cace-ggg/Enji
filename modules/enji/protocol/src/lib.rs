@@ -497,6 +497,8 @@ pub mod enji {
         Top,
         #[label(tr! { "zh-Hans" => "歌手的热门歌曲", "en" => "Artist's Top Songs" })]
         Artist,
+        #[label(tr! { "zh-Hans" => "播客", "en" => "Podcast" })]
+        Podcast,
     }
 
     #[value]
@@ -1095,7 +1097,7 @@ pub mod enji {
         fn dismiss_error(&mut self) -> Result<(), CommandError>;
         /// The songs a module lists under `source`, so the commands that
         /// take a song by its place in a list find it: today's songs, what
-        /// a search found.
+        /// a search found, a podcast's episodes.
         fn set_songs(&mut self, source: Source, songs: Vec<Song>) -> Result<(), CommandError>;
         /// Show `message` as a failure, as the core shows its own; for the
         /// modules.

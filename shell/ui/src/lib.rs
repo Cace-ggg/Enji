@@ -559,6 +559,19 @@ pub fn module_switches(app: enji::Client, shell: shell::Client) -> impl View {
                         Switch(id: module_charts, label: tr! { "zh-Hans" => "排行榜", "en" => "Charts" }, label_hidden: true, checked: shell.modules.charts, style: switch) => shell.set_module("charts", shell.modules.charts)
                     }
                 }
+                if build.modules.podcast && app.netease {
+                    Column(padding_x: 16) { Divider }
+                    Row(gap: 12, padding_x: 16, padding_y: 10, align: center) {
+                        Column(width: 22, align: center) {
+                            Stack(variant: quiet) {
+                                Label(title: tr! { "zh-Hans" => "播客", "en" => "Podcasts" }, icon: "headphones", display: icon, font_size: 15)
+                            }
+                        }
+                        Text(content: tr! { "zh-Hans" => "播客", "en" => "Podcasts" })
+                        Spacer
+                        Switch(id: module_podcast, label: tr! { "zh-Hans" => "播客", "en" => "Podcasts" }, label_hidden: true, checked: shell.modules.podcast, style: switch) => shell.set_module("podcast", shell.modules.podcast)
+                    }
+                }
                 if build.modules.search {
                     Column(padding_x: 16) { Divider }
                     Row(gap: 12, padding_x: 16, padding_y: 10, align: center) {
@@ -599,6 +612,9 @@ pub fn watch_module_switches(app: enji::Client, shell: shell::Client) -> impl Vi
             }
             if build.modules.charts && app.netease {
                 Switch(id: module_charts, label: tr! { "zh-Hans" => "排行榜", "en" => "Charts" }, checked: shell.modules.charts, style: switch) => shell.set_module("charts", shell.modules.charts)
+            }
+            if build.modules.podcast && app.netease {
+                Switch(id: module_podcast, label: tr! { "zh-Hans" => "播客", "en" => "Podcasts" }, checked: shell.modules.podcast, style: switch) => shell.set_module("podcast", shell.modules.podcast)
             }
             if build.modules.search {
                 Switch(id: module_search, label: tr! { "zh-Hans" => "搜索", "en" => "Search" }, checked: shell.modules.search, style: switch) => shell.set_module("search", shell.modules.search)

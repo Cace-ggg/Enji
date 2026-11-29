@@ -1,5 +1,5 @@
 //! The protocol of Enji's shell, which assembles the modules: the core
-//! (`enji`), always running, and For You, Charts and Search, which can be
+//! (`enji`), always running, and For You, Charts, Search and Podcasts, which can be
 //! switched off.
 
 #[bern::protocol(namespace = "shell", version = 1)]
@@ -12,7 +12,7 @@ pub mod shell {
     #[commands]
     pub trait Commands {
         /// Switch an optional module on or off: `recommend` (For You),
-        /// `charts` or `search`.
+        /// `charts`, `search` or `podcast`.
         fn set_module(&mut self, id: String, on: bool) -> Result<(), CommandError>;
     }
 }
