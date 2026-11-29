@@ -8,7 +8,7 @@ use enji_kit::{convert, list};
 use enji_protocol::enji::{self, Login, Playlist, Song, Source};
 use ncm_api_rs::{CryptoType, Query, RequestOption};
 use podcast_protocol::podcast::{self, State};
-use serde_json::{json, Value};
+use serde_json::{Value, json};
 use std::sync::{Arc, Mutex};
 
 /// How many episodes of a podcast are listed.
@@ -86,20 +86,33 @@ fn show(value: &Value) -> Playlist {
 
 /// The podcasts of a list, those without an id left out.
 fn shows(value: &Value) -> Vec<Playlist> {
-    list(value, show).into_iter().filter(|show| show.id != 0).collect()
+    list(value, show)
+        .into_iter()
+        .filter(|show| show.id != 0)
+        .collect()
 }
 
 /// An episode as a song: NetEase plays it by the id of its `mainSong`.
 fn episode(value: &Value, index: usize) -> Option<Song> {
     let main = &value["mainSong"];
     let id = main["id"].as_i64().filter(|id| *id != 0)?;
-    let picture = value["coverUrl"].as_str().or(value["radio"]["picUrl"].as_str()).unwrap_or("");
-    let millis = value["duration"].as_f64().or(main["duration"].as_f64()).unwrap_or(0.0);
+    let picture = value["coverUrl"]
+        .as_str()
+        .or(value["radio"]["picUrl"].as_str())
+        .unwrap_or("");
+    let millis = value["duration"]
+        .as_f64()
+        .or(main["duration"].as_f64())
+        .unwrap_or(0.0);
     Some(Song {
         id,
         index: index as i64,
         rank: index as i64 + 1,
-        name: value["name"].as_str().or(main["name"].as_str()).unwrap_or("").to_string(),
+        name: value["name"]
+            .as_str()
+            .or(main["name"].as_str())
+            .unwrap_or("")
+            .to_string(),
         artists: value["dj"]["nickname"].as_str().unwrap_or("").to_string(),
         album: value["radio"]["name"].as_str().unwrap_or("").to_string(),
         cover: convert::cover(picture, 200),
@@ -134,12 +147,24 @@ impl PodcastEngine {
     fn reload(&mut self) {
         self.load += 1;
         self.state.loading = true;
-        let (load, inbox, waker, signed_in) = (self.load, self.inbox.clone(), bern::wake::waker(), self.signed_in);
+        let (load, inbox, waker, signed_in) = (
+            self.load,
+            self.inbox.clone(),
+            bern::wake::waker(),
+            self.signed_in,
+        );
         enji_kit::runtime().spawn(async move {
             let client = enji_kit::client();
             let hot = client.dj_hot(&Query::new().param("limit", "30")).await;
             let picks = client.dj_recommend(&Query::new()).await.ok();
-            let followed = if signed_in { client.dj_sublist(&Query::new().param("limit", "100")).await.ok() } else { None };
+            let followed = if signed_in {
+                client
+                    .dj_sublist(&Query::new().param("limit", "100"))
+                    .await
+                    .ok()
+            } else {
+                None
+            };
             let mut arrived = vec![match hot {
                 Ok(r) => Loaded::Hot(shows(&r.body["djRadios"])),
                 Err(_) => Loaded::Failed,
@@ -150,7 +175,10 @@ impl PodcastEngine {
             if let Some(r) = followed {
                 arrived.push(Loaded::Followed(shows(&r.body["djRadios"])));
             }
-            inbox.lock().unwrap_or_else(|e| e.into_inner()).extend(arrived.into_iter().map(|one| (load, one)));
+            inbox
+                .lock()
+                .unwrap_or_else(|e| e.into_inner())
+                .extend(arrived.into_iter().map(|one| (load, one)));
             if let Some(waker) = waker {
                 waker.wake();
             }
@@ -194,14 +222,23 @@ impl podcast::Commands for PodcastEngine {
         enji_kit::runtime().spawn(async move {
             // `dj_program`'s request, sent as the NetEase app sends it: the
             // web's way is refused without an account.
-            let option = RequestOption { crypto: CryptoType::Eapi, ..Default::default() };
-            let data = json!({ "radioId": id.to_string(), "limit": EPISODES, "offset": 0, "asc": false });
-            let found = enji_kit::client().request("/api/dj/program/byradio", data, option).await;
+            let option = RequestOption {
+                crypto: CryptoType::Eapi,
+                ..Default::default()
+            };
+            let data =
+                json!({ "radioId": id.to_string(), "limit": EPISODES, "offset": 0, "asc": false });
+            let found = enji_kit::client()
+                .request("/api/dj/program/byradio", data, option)
+                .await;
             let arrived = match found {
                 Ok(r) => Loaded::Episodes(id, episodes(&r.body["programs"])),
                 Err(_) => Loaded::Failed,
             };
-            inbox.lock().unwrap_or_else(|e| e.into_inner()).push((load, arrived));
+            inbox
+                .lock()
+                .unwrap_or_else(|e| e.into_inner())
+                .push((load, arrived));
             if let Some(waker) = waker {
                 waker.wake();
             }
@@ -258,7 +295,11 @@ impl podcast::Engine for PodcastEngine {
         }
         let arrived: Vec<Loaded> = {
             let mut inbox = self.inbox.lock().unwrap_or_else(|e| e.into_inner());
-            inbox.drain(..).filter(|(load, _)| *load == self.load).map(|(_, one)| one).collect()
+            inbox
+                .drain(..)
+                .filter(|(load, _)| *load == self.load)
+                .map(|(_, one)| one)
+                .collect()
         };
         self.quiet = !first && arrived.is_empty();
         for one in arrived {
