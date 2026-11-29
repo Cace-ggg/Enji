@@ -33,6 +33,8 @@ pub struct PodcastEngine {
     /// is dropped. The episodes are told apart by their podcast.
     load: u64,
     signed_in: bool,
+    /// The `dressing` the episodes were last dressed at.
+    dressed: u64,
     /// The core's state was read once, as the engine started.
     started: bool,
     /// The last `wake` changed nothing.
@@ -57,6 +59,7 @@ impl Default for PodcastEngine {
             inbox: Arc::default(),
             load: 0,
             signed_in: false,
+            dressed: enji_kit::dressing(),
             started: false,
             quiet: false,
         }
@@ -185,7 +188,9 @@ impl PodcastEngine {
         });
     }
 
-    fn set_episodes(&mut self, songs: Vec<Song>) {
+    fn set_episodes(&mut self, mut songs: Vec<Song>) {
+        enji_kit::dress_all(&mut songs);
+        self.dressed = enji_kit::dressing();
         self.state.episodes = songs;
         // The core plays them by their place.
         enji::calls::set_songs(Source::Podcast, self.state.episodes.clone());
@@ -327,6 +332,15 @@ impl podcast::Engine for PodcastEngine {
                     self.state.episodes_loading = false;
                     enji::calls::show_error("连不上网易云音乐，检查一下网络".into());
                 }
+            }
+        }
+        // A copy found or an episode played since: shown, and played, so.
+        if enji_kit::dressing() != self.dressed {
+            self.dressed = enji_kit::dressing();
+            self.quiet = false;
+            if !self.state.episodes.is_empty() {
+                let songs = std::mem::take(&mut self.state.episodes);
+                self.set_episodes(songs);
             }
         }
     }
