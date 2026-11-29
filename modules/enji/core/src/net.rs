@@ -737,7 +737,8 @@ struct Worker {
     /// A playlist to play once its songs arrive.
     play_opened: Option<i64>,
     /// The songs the modules list: today's songs, what a search found in
-    /// NetEase and in the local music.
+    /// NetEase and in the local music, the episodes of the open podcast.
+    podcast: Vec<Song>,
     daily: Vec<Song>,
     results: Vec<Song>,
     local_results: Vec<Song>,
@@ -974,6 +975,7 @@ pub async fn run(
         room_pending: None,
         room_song_ended: None,
         play_opened: None,
+        podcast: Vec::new(),
         daily: Vec::new(),
         results: Vec::new(),
         local_results: Vec::new(),
@@ -2025,6 +2027,7 @@ impl Worker {
                 Source::Daily => self.daily = songs,
                 Source::Search => self.results = songs,
                 Source::LocalResults => self.local_results = songs,
+                Source::Podcast => self.podcast = songs,
                 // The core's own lists are its own.
                 _ => {}
             },
@@ -2226,6 +2229,7 @@ impl Worker {
                 Source::Album => &s.album_songs,
                 Source::Top => &s.top_songs,
                 Source::Artist => &s.artist_songs,
+                Source::Podcast => &self.podcast,
             };
             select(&mut songs.iter())
         })

@@ -19,6 +19,9 @@ members = [
     "modules/search/protocol",
     "modules/search/core",
     "modules/search/ui",
+    "modules/podcast/protocol",
+    "modules/podcast/core",
+    "modules/podcast/ui",
 ]
 
 [workspace.package]
