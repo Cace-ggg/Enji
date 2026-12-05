@@ -204,7 +204,7 @@ pub trait Commands {
 Enji 用 [Bern](https://github.com/AimesSoft/Bern) 构建。先装上 Bern 的构建工具 `bern`，版本和 Enji 用的 Bern 一致：
 
 ```bash
-cargo install --locked --force --git https://github.com/Cace-ggg/Bern.git --rev 162896b8759e449760c185dc429c649c317b1e1f bern-cli
+cargo install --locked --force --git https://github.com/Cace-ggg/Bern.git --rev 0b9d0d0a43d64530b8f0a8d1bc54e381bef22617 bern-cli
 ```
 
 构建工具与 `Cargo.toml` 固定到同一份 Bern 提交；请使用上面的版本构建当前源码。
