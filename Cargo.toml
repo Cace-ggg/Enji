@@ -39,8 +39,8 @@ opt-level = 3
 
 [workspace.dependencies]
 # Framework and build tool use the same immutable source commit.
-bern = { git = "https://github.com/Cace-ggg/Bern.git", rev = "84379662943422392c67c685ecdf401b58f89034" }
-bern-script = { git = "https://github.com/Cace-ggg/Bern.git", rev = "84379662943422392c67c685ecdf401b58f89034" }
+bern = { git = "https://github.com/Cace-ggg/Bern.git", rev = "b28d4687b9961b2e70bb1e7a74a68e360cffc67c" }
+bern-script = { git = "https://github.com/Cace-ggg/Bern.git", rev = "b28d4687b9961b2e70bb1e7a74a68e360cffc67c" }
 enji-protocol = { path = "modules/enji/protocol" }
 enji-kit = { path = "modules/enji/kit" }
 enji-ui = { path = "modules/enji/ui" }
