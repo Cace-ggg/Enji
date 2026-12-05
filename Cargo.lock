@@ -259,7 +259,7 @@ checksum = "2af50177e190e07a26ab74f8b1efbfe2ef87da2116221318cb1c2e82baf7de06"
 [[package]]
 name = "bern"
 version = "0.3.3"
-source = "git+https://github.com/Cace-ggg/Bern.git?rev=b28d4687b9961b2e70bb1e7a74a68e360cffc67c#b28d4687b9961b2e70bb1e7a74a68e360cffc67c"
+source = "git+https://github.com/Cace-ggg/Bern.git?rev=162896b8759e449760c185dc429c649c317b1e1f#162896b8759e449760c185dc429c649c317b1e1f"
 dependencies = [
  "bern-command",
  "bern-macros",
@@ -273,7 +273,7 @@ dependencies = [
 [[package]]
 name = "bern-command"
 version = "0.3.3"
-source = "git+https://github.com/Cace-ggg/Bern.git?rev=b28d4687b9961b2e70bb1e7a74a68e360cffc67c#b28d4687b9961b2e70bb1e7a74a68e360cffc67c"
+source = "git+https://github.com/Cace-ggg/Bern.git?rev=162896b8759e449760c185dc429c649c317b1e1f#162896b8759e449760c185dc429c649c317b1e1f"
 dependencies = [
  "bern-protocol",
  "block2",
@@ -295,7 +295,7 @@ dependencies = [
 [[package]]
 name = "bern-ir"
 version = "0.3.3"
-source = "git+https://github.com/Cace-ggg/Bern.git?rev=b28d4687b9961b2e70bb1e7a74a68e360cffc67c#b28d4687b9961b2e70bb1e7a74a68e360cffc67c"
+source = "git+https://github.com/Cace-ggg/Bern.git?rev=162896b8759e449760c185dc429c649c317b1e1f#162896b8759e449760c185dc429c649c317b1e1f"
 dependencies = [
  "bern-protocol",
  "serde",
@@ -305,7 +305,7 @@ dependencies = [
 [[package]]
 name = "bern-macros"
 version = "0.3.3"
-source = "git+https://github.com/Cace-ggg/Bern.git?rev=b28d4687b9961b2e70bb1e7a74a68e360cffc67c#b28d4687b9961b2e70bb1e7a74a68e360cffc67c"
+source = "git+https://github.com/Cace-ggg/Bern.git?rev=162896b8759e449760c185dc429c649c317b1e1f#162896b8759e449760c185dc429c649c317b1e1f"
 dependencies = [
  "bern-ir",
  "bern-protocol",
@@ -319,7 +319,7 @@ dependencies = [
 [[package]]
 name = "bern-media"
 version = "0.3.3"
-source = "git+https://github.com/Cace-ggg/Bern.git?rev=b28d4687b9961b2e70bb1e7a74a68e360cffc67c#b28d4687b9961b2e70bb1e7a74a68e360cffc67c"
+source = "git+https://github.com/Cace-ggg/Bern.git?rev=162896b8759e449760c185dc429c649c317b1e1f#162896b8759e449760c185dc429c649c317b1e1f"
 dependencies = [
  "bern-protocol",
 ]
@@ -327,7 +327,7 @@ dependencies = [
 [[package]]
 name = "bern-protocol"
 version = "0.3.3"
-source = "git+https://github.com/Cace-ggg/Bern.git?rev=b28d4687b9961b2e70bb1e7a74a68e360cffc67c#b28d4687b9961b2e70bb1e7a74a68e360cffc67c"
+source = "git+https://github.com/Cace-ggg/Bern.git?rev=162896b8759e449760c185dc429c649c317b1e1f#162896b8759e449760c185dc429c649c317b1e1f"
 dependencies = [
  "serde",
  "serde_json",
@@ -336,7 +336,7 @@ dependencies = [
 [[package]]
 name = "bern-runtime"
 version = "0.3.3"
-source = "git+https://github.com/Cace-ggg/Bern.git?rev=b28d4687b9961b2e70bb1e7a74a68e360cffc67c#b28d4687b9961b2e70bb1e7a74a68e360cffc67c"
+source = "git+https://github.com/Cace-ggg/Bern.git?rev=162896b8759e449760c185dc429c649c317b1e1f#162896b8759e449760c185dc429c649c317b1e1f"
 dependencies = [
  "bern-protocol",
 ]
@@ -344,7 +344,7 @@ dependencies = [
 [[package]]
 name = "bern-script"
 version = "0.3.3"
-source = "git+https://github.com/Cace-ggg/Bern.git?rev=b28d4687b9961b2e70bb1e7a74a68e360cffc67c#b28d4687b9961b2e70bb1e7a74a68e360cffc67c"
+source = "git+https://github.com/Cace-ggg/Bern.git?rev=162896b8759e449760c185dc429c649c317b1e1f#162896b8759e449760c185dc429c649c317b1e1f"
 dependencies = [
  "boa_engine",
  "boa_gc",
@@ -355,7 +355,7 @@ dependencies = [
 [[package]]
 name = "bern-syntax"
 version = "0.3.3"
-source = "git+https://github.com/Cace-ggg/Bern.git?rev=b28d4687b9961b2e70bb1e7a74a68e360cffc67c#b28d4687b9961b2e70bb1e7a74a68e360cffc67c"
+source = "git+https://github.com/Cace-ggg/Bern.git?rev=162896b8759e449760c185dc429c649c317b1e1f#162896b8759e449760c185dc429c649c317b1e1f"
 dependencies = [
  "bern-media",
  "bern-protocol",
